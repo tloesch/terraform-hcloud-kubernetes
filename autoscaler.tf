@@ -20,11 +20,13 @@ locals {
             arm64 = local.image_label_selector,
             amd64 = local.image_label_selector
           },
+          ipRange = hcloud_network_subnet.autoscaler.ip_range
           nodeConfigs = {
             for nodepool in local.cluster_autoscaler_nodepools : "${var.cluster_name}-${nodepool.name}" => {
               cloudInit = data.talos_machine_configuration.cluster_autoscaler[nodepool.name].machine_configuration,
               labels    = nodepool.labels
               taints    = nodepool.taints
+              ipRange   = nodepool.ipRange
             }
           }
         }
