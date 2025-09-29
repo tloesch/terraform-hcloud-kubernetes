@@ -441,6 +441,7 @@ variable "cluster_autoscaler_nodepools" {
     taints      = optional(list(string), [])
     min         = optional(number, 0)
     max         = number
+    ipRange     = optional(string, null)
   }))
   default     = []
   description = "Defines configuration settings for Autoscaler node pools within the cluster."

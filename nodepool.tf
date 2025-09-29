@@ -81,6 +81,7 @@ locals {
       )],
       min = np.min,
       max = np.max
+      ipRange = np.ipRange
     }
   ]
 
